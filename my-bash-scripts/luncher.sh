@@ -1,5 +1,6 @@
 #!/bin/bash
-SELECTED_LINK=$(cat /Users/farid.ahmadian@goflink.com/flink-links.txt | choose | awk "{print $1}")
+SELECTED_LINK=$(cat /Users/farid.ahmadian@goflink.com/flink-links.txt | choose | awk '{print $NF}')
+[ -n "$SELECTED_LINK" ] && printf '%s' "$SELECTED_LINK" | pbcopy
 if [ "$SELECTED_LINK" != "" ] && [ "$SELECTED_LINK" == "#todo" ]; then
   WEZTERM_TAB_ID=$(aerospace list-windows --all | grep "WezTerm" | awk '{ print $1 }')
   aerospace focus --window-id $WEZTERM_TAB_ID && wezterm cli activate-pane --pane-id=0
